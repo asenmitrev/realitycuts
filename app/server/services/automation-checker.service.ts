@@ -186,7 +186,8 @@ async function sendVideoGenerationEvent(
     script: queuedScript?.script ?? theme,
     title: '',
     orientation: orientationType,
-    exportConfig
+    exportConfig,
+    templateId: automation.contentSettings?.templateId || undefined
   };
 
   await enqueueLambdaVideoGenerationTask(videoGenerationEventData);

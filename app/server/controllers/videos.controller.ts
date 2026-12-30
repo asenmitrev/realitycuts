@@ -81,6 +81,7 @@ export default {
     const selectedTags = req.body.selectedTags?.length > 0 ? req.body.selectedTags.split(',') : null;
     const isAllPublicLibrariesSelected = req.body.isAllPublicLibrariesSelected === 'true';
     const orientation = req.body.orientation as 'horizontal' | 'vertical' | undefined;
+    const templateId = /^[0-9a-fA-F]{24}$/.test(req.body.templateId ?? '') ? req.body.templateId : undefined;
     try {
       const tjId = await videoService.createVideo({
         userId,
@@ -102,7 +103,8 @@ export default {
         brollDuration,
         voiceType,
         isAllPublicLibrariesSelected,
-        orientation
+        orientation,
+        templateId
       });
       return res.json({ eventId: tjId });
     } catch (e) {

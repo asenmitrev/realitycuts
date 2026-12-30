@@ -442,7 +442,8 @@ export class VideoService {
     isVoicePremium,
     publicLibraryIds,
     isAllPublicLibrariesSelected = false,
-    orientation
+    orientation,
+    templateId
   }: {
     userId: string;
     fileUrl?: string;
@@ -464,6 +465,7 @@ export class VideoService {
     voiceType: string;
     isAllPublicLibrariesSelected?: boolean;
     orientation?: 'horizontal' | 'vertical';
+    templateId?: string;
   }) {
     if (!file && !fileUrl && !uploadId && !script) {
       throw new BadRequestError('No file uploaded or error uploading file.');
@@ -594,7 +596,8 @@ export class VideoService {
         title: title,
         version: '3.0.0',
         isAllPublicLibrariesSelected,
-        orientation: orientation === 'horizontal' ? 'HORIZONTAL' : orientation === 'vertical' ? 'VERTICAL' : undefined
+        orientation: orientation === 'horizontal' ? 'HORIZONTAL' : orientation === 'vertical' ? 'VERTICAL' : undefined,
+        templateId
       };
 
       if (IS_PROD) {

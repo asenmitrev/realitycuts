@@ -92,6 +92,7 @@ export interface IAutomationConfig extends Document {
     musicPrompt?: string;
     orientation?: 'horizontal' | 'vertical';
     generateThumbnail?: boolean; // Generate thumbnail automatically (only for horizontal videos)
+    templateId?: string; // Reusable visual template applied to every generated video
     sources?: IAutomationSource[];
   };
   platforms?: {

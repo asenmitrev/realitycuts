@@ -153,6 +153,7 @@ const MenuLinks: FC = () => {
         <MenuItem to="/videos">My Projects</MenuItem>
         <MenuItem to="/libraries">My Libraries</MenuItem>
         <MenuItem to="/automation-configs">My Automations</MenuItem>
+        <MenuItem to="/templates">Templates</MenuItem>
         <MenuItem to="/youtube">YouTube</MenuItem>
       </Stack>
     </Box>
@@ -203,6 +204,7 @@ const NavBarContainer: FC<
           <MenuItem to="/videos">My Projects</MenuItem>
           <MenuItem to="/libraries">My Libraries</MenuItem>
           <MenuItem to="/automation-configs">My Automations</MenuItem>
+          <MenuItem to="/templates">Templates</MenuItem>
           <MenuItem to="/youtube">YouTube</MenuItem>
           {onSwitchAccount && (
             <Text

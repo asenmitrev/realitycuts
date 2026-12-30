@@ -200,6 +200,10 @@ const videoAiDataSchema = new mongoose.Schema<IVideoAIData>(
     ],
     publicLibraryIds: [String],
     privateLibraryIds: [String],
+    templateId: String,
+    // Snapshot of resolved template elements (copy, not a reference) so editing or deleting
+    // a template never changes videos that were already generated from it.
+    templateOverlays: { type: [mongoose.Schema.Types.Mixed], default: undefined },
     voiceOver: String,
     audioVolume: {
       type: Number,

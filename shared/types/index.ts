@@ -427,6 +427,10 @@ export interface IVideoAIData {
   captions?: CaptionSettings;
   publicLibraryIds?: string[];
   privateLibraryIds?: string[];
+  /** Template the video was generated from (informational; overlays are a copy). */
+  templateId?: string;
+  /** Resolved template elements drawn on top of the video at export time. */
+  templateOverlays?: TemplateElement[];
 }
 
 export type IVideoAIDataWithTranscriptionJob = Omit<IVideoAIData, 'transcriptionJob'> & {
@@ -662,3 +666,59 @@ export type SQSTaskConfig =
     };
     dedupeId: string;
   };
+
+/**
+ * Reusable visual templates.
+ * Positions and sizes are percentages of the output frame so a template survives resolution changes.
+ * `fixed` elements carry their content (branding); `slot` elements are filled per video by the AI.
+ */
+export type TemplateElementType = 'text' | 'image' | 'video';
+export type TemplateElementMode = 'fixed' | 'slot';
+
+export type TemplateTextStyle = {
+  fontFamily?: string;
+  /** Pixels at the reference resolution (1080x1920 vertical, 1920x1080 horizontal). */
+  fontSize?: number;
+  color?: string;
+  backgroundColor?: string;
+  align?: 'left' | 'center' | 'right';
+  isUppercase?: boolean;
+};
+
+export type TemplateElement = {
+  id: string;
+  name: string;
+  type: TemplateElementType;
+  mode: TemplateElementMode;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  /** Seconds from the start of the video. */
+  startTime?: number;
+  /** Seconds from the start of the video; omitted = until the end. */
+  endTime?: number;
+  /** Fixed text, or the text the AI filled in. */
+  text?: string;
+  /** Fixed media URL, or the media the AI picked from the library. */
+  url?: string;
+  /** Instructions for the AI when filling a slot. */
+  prompt?: string;
+  fit?: 'cover' | 'contain';
+  style?: TemplateTextStyle;
+};
+
+export type TemplateOrientation = 'VERTICAL' | 'HORIZONTAL';
+
+export interface IVideoTemplate {
+  _id?: string;
+  userId: string;
+  name: string;
+  description?: string;
+  orientation: TemplateOrientation;
+  elements: TemplateElement[];
+  /** Optional caption style applied to videos generated from the template. */
+  captions?: CaptionSettings;
+  createdAt?: string;
+  updatedAt?: string;
+}

@@ -154,7 +154,8 @@ export const useUploadForm = ({
     libraries,
     selectedTags,
     isAllPublicLibrariesSelected,
-    orientation
+    orientation,
+    templateId
   }: UploadFormData) => {
     // Check TTS minutes for script uploads
     if (uploadType === 'script' || uploadType === 'prompt') {
@@ -211,6 +212,9 @@ export const useUploadForm = ({
     }
     formDataPayload.append('guidance', guidance);
     formDataPayload.append('includeMusic', `${includeMusic}`);
+    if (templateId) {
+      formDataPayload.append('templateId', templateId);
+    }
     formDataPayload.append('pexels', `${pexels}`);
     formDataPayload.append('uploadType', `${uploadType}`);
     formDataPayload.append('useVideoEmbeddings', `true`);

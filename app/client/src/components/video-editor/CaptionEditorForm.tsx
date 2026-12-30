@@ -24,7 +24,7 @@ import { Controller, useFormContext } from 'react-hook-form';
 import { ColorInput } from './ColorInput';
 import { FaFont, FaPalette, FaSliders } from 'react-icons/fa6';
 
-const fontOptions = [
+export const fontOptions = [
   { value: 'Roboto Medium', label: 'Roboto' },
   { value: 'Poppins Medium', label: 'Poppins' },
   { value: 'Montserrat-Bold', label: 'Montserrat' },

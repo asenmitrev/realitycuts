@@ -18,6 +18,39 @@ import exportRepository from '../repositories/export.repository';
 import { enqueueExporterTaskBullMQ } from './task-queue';
 import { logger } from './logging';
 import { sendError } from './sockets';
+import videoTemplateService from './video-template.service';
+import videoAIDataRepository from '../repositories/video-ai-data.repository';
+
+/**
+ * Applies a reusable template to a freshly generated video: fills its slots from the script and the
+ * selected libraries and stores the resolved overlays on the video. Never fails the generation.
+ */
+export async function applyTemplate(videoAiData: IVideoAIData, eventData: VideoGenerationEventData): Promise<IVideoAIData> {
+  if (!('templateId' in eventData) || !eventData.templateId || !videoAiData._id) return videoAiData;
+  try {
+    const usedLibraryIds = videoAiData.segments.flatMap(s => s.alternatives.map(a => a.dbId).filter((id): id is string => !!id));
+    const resolved = await videoTemplateService.resolveForVideo(eventData.templateId, eventData.userId, {
+      title: videoAiData.title,
+      script: videoAiData.formattedTranscript ?? '',
+      privateLibraryIds: videoAiData.privateLibraryIds ?? eventData.privateLibraryIds,
+      isAllPublicLibrariesSelected: eventData.isAllPublicLibrariesSelected,
+      usedLibraryIds
+    });
+    const update: Partial<IVideoAIData> = { templateId: resolved.templateId, templateOverlays: resolved.templateOverlays };
+    // An explicit caption choice for this video wins over the template's caption style.
+    if (resolved.captions && !eventData.captions) update.captions = resolved.captions;
+    await videoAIDataRepository.update(videoAiData._id.toString(), update);
+    // The exporter reloads the video from the database, so the original object can be returned.
+    return videoAiData;
+  } catch (error) {
+    logger.error('Could not apply template to generated video', {
+      templateId: eventData.templateId,
+      videoId: videoAiData._id,
+      error: (error as Error).message
+    });
+    return videoAiData;
+  }
+}
 
 
 /**
@@ -56,6 +89,7 @@ export async function processVideoGenerationTask(eventData: VideoGenerationEvent
       if (!videoAiData) {
         throw new Error('Video AI data not found');
       }
+      videoAiData = await applyTemplate(videoAiData, eventData);
       if (eventData.exportConfig) {
         await generateExport(videoAiData, eventData.exportConfig);
       }
@@ -66,6 +100,7 @@ export async function processVideoGenerationTask(eventData: VideoGenerationEvent
       if (!videoAiData) {
         throw new Error('Video AI data not found');
       }
+      videoAiData = await applyTemplate(videoAiData, eventData);
       if (eventData.exportConfig) {
         await generateExport(videoAiData, eventData.exportConfig);
       }

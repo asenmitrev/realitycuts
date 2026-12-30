@@ -40,6 +40,7 @@ import { useUploadForm } from './hooks';
 import { TimeEstimator } from './TimeEstimator';
 import { FormDataSaver } from './FormDataSaver';
 import { InitialUploadChoices } from './InitialUploadChoices';
+import { TemplateSelect } from '../templates/TemplateSelect';
 import { useDisclosure } from '@chakra-ui/react';
 import { VoiceSelectorModal } from './VoiceSelector';
 import { FaPause, FaPlay } from 'react-icons/fa';
@@ -629,6 +630,10 @@ export const Upload: FC = () => {
                       </FormHelperText>
                     </FormControl>
                   )}
+                  <Controller
+                    name="templateId"
+                    render={({ field }) => <TemplateSelect value={field.value} onChange={field.onChange} />}
+                  />
                   <FormControl>
                     <FormLabel mb={3}>Background Music (BETA)</FormLabel>
                     <Controller
