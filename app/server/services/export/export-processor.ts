@@ -11,6 +11,7 @@ import { HighlightInstance } from '../../models/highlight-instance';
 import { trimAndRemoveWords } from '../video-manipulation/trimming';
 import { TranscriptionJob } from '../../models/transcription-job';
 import { addCaptionsToVideo } from '../video-manipulation/captions';
+import { addTemplateOverlays } from '../video-manipulation/template-overlays';
 import { HighlightSegment, WordBaseEdited } from '../../types/video-ai-data';
 import { getAdjustedVisibleWords, getSegments } from 'shared/utils/trimming';
 import { adjustRecropData } from 'shared/utils/vertical';
@@ -239,6 +240,31 @@ export const exportJobProcessor = async (jobId: string) => {
       outputVideoLocation && safelyDelete(outputVideoLocation);
       outputFileName = filename;
       outputVideoLocation = videoLocation;
+    }
+
+    // Template overlays (fixed branding + AI-filled slots), drawn below the captions.
+    if (videoAiData.templateOverlays?.length && (exportType === 'VIDEO' || exportType === 'VIDEO_CAPTIONS')) {
+      const templatedVideoLocation = `./data/templated-${outputFileName}`;
+      const applied = await tryCatchError(
+        () =>
+          addTemplateOverlays({
+            inputPath: outputVideoLocation ?? sourceUrl,
+            outputPath: templatedVideoLocation,
+            // Overlays are user-editable data: only http(s) media may reach FFmpeg (no file:/other protocols).
+            elements: videoAiData.templateOverlays!
+              .filter(el => !el.url || /^https?:\/\//i.test(el.url))
+              .map(el => (el.url ? { ...el, url: toInternalMediaUrl(el.url) } : el)),
+            onProgress: percent =>
+              sendMessage(userId, job._id, `Applying your template...`, Math.floor(78 + (2 * percent) / 100))
+          }),
+        userId,
+        job._id,
+        'Error applying template.'
+      );
+      if (applied) {
+        outputVideoLocation && safelyDelete(outputVideoLocation);
+        outputVideoLocation = templatedVideoLocation;
+      }
     }
 
     if (exportType === 'CAPTIONS' || exportType === 'VIDEO_CAPTIONS') {

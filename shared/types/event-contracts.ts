@@ -219,6 +219,8 @@ export type VideoGenerationEventDataV3 = {
 	exportConfig?: Partial<ExportJob>;
 	linkedChannelIds?: string[]; // For viral video tracking integration
 	isOneShotJob?: boolean;
+	/** Reusable visual template whose slots are filled after generation. */
+	templateId?: string;
 };
 
 export type VideoGenerationEventDataV4 = {
@@ -247,6 +249,8 @@ export type VideoGenerationEventDataV4 = {
 	isAllPublicLibrariesSelected?: boolean;
 	exportConfig?: Partial<ExportJob>;
 	linkedChannelIds?: string[]; // For viral video tracking integration
+	/** Reusable visual template whose slots are filled after generation. */
+	templateId?: string;
 };
 
 export type ChatVideoFinalizationEventData = {

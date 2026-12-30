@@ -29,7 +29,8 @@ import { keyframes } from '@emotion/react';
 import { FaPhotoVideo } from 'react-icons/fa';
 import { HiSparkles } from 'react-icons/hi2';
 import { useApiService } from '../../hooks/useApiService';
-import { FaEdit, FaSave, FaTrash } from 'react-icons/fa';
+import { FaEdit, FaRegClone, FaSave, FaTrash } from 'react-icons/fa';
+import { useCreateTemplateFromVideo } from '../../hooks/useVideoTemplates';
 import { HighlightEditor } from '../highlight/HighlightEditor';
 import { useEditedWords } from '../../hooks/useEditedWords';
 import { useConfirmDialog } from '../../hooks/useConfirmDialog';
@@ -268,6 +269,16 @@ export const VideoContainer: FC<{
     } finally {
       setIsSaving(false);
     }
+  };
+
+  const createTemplateFromVideo = useCreateTemplateFromVideo();
+  const onSaveAsTemplate = async () => {
+    await onSave();
+    const template = await createTemplateFromVideo.mutateAsync({
+      videoId: data._id,
+      orientation: storeRef.current!.getState().orientation
+    });
+    navigate(`/templates/${template._id}/edit`);
   };
 
   const onRegenerateBroll = async (wordIds: number[]) => {
@@ -536,6 +547,16 @@ export const VideoContainer: FC<{
           </Button>
           <Button colorScheme="blue" variant="outline" onClick={onSave} isLoading={isSaving} isDisabled={isSaving}>
             <FaSave />
+          </Button>
+          <Button
+            colorScheme="white"
+            variant="outline"
+            title="Save as template"
+            aria-label="Save as template"
+            onClick={onSaveAsTemplate}
+            isLoading={createTemplateFromVideo.isLoading}
+          >
+            <FaRegClone />
           </Button>
           <Button
             colorScheme="white"

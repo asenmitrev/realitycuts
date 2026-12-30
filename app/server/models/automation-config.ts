@@ -68,6 +68,7 @@ const automationConfigSchema = new mongoose.Schema<IAutomationConfig>(
         default: 'vertical'
       },
       generateThumbnail: { type: Boolean, default: false },
+      templateId: { type: String },
       sources: [
         {
           uploadId: { type: String },

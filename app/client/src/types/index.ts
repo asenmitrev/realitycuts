@@ -34,6 +34,7 @@ export type IPopulatedLibrary = Omit<ILibrary, 'processedFiles'> & {
 };
 export interface UploadFormData {
   title: string;
+  templateId?: string;
   guidance: string;
   systemPrompt: string;
   includeMusic: boolean;
@@ -470,6 +471,7 @@ export interface AutomationConfigFormData {
     orientation?: 'horizontal' | 'vertical';
     generateThumbnail?: boolean;
     sources?: IAutomationSource[];
+    templateId?: string;
   };
   platforms?: {
     youtube?: {
@@ -519,6 +521,7 @@ export interface IAutomationConfig {
     orientation?: 'horizontal' | 'vertical';
     generateThumbnail?: boolean;
     sources?: IAutomationSource[];
+    templateId?: string;
   };
   platforms?: {
     youtube?: {

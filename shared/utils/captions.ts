@@ -324,7 +324,7 @@ function getWordHighlightAssString(
   return dialogueString;
 }
 
-function secondsToTimestamp(seconds: number, isSrt = false) {
+export function secondsToTimestamp(seconds: number, isSrt = false) {
   const hours = Math.floor(seconds / 3600);
   const minutes = Math.floor((seconds % 3600) / 60);
   const remainingSeconds = Math.floor(seconds % 60);
@@ -339,7 +339,7 @@ function secondsToTimestamp(seconds: number, isSrt = false) {
 }
 
 // Convert HTML-style color to ARGB format
-function convertToARGBString(htmlColor: string) {
+export function convertToARGBString(htmlColor: string) {
   const colorRgb = Color(htmlColor).hex().replace('#', '');
   return `H${colorRgb.substring(4, 6)}${colorRgb.substring(2, 4)}${colorRgb.substring(0, 2)}`;
 }

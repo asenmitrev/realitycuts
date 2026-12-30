@@ -13,7 +13,7 @@ import {
   Tooltip,
   useToast
 } from '@chakra-ui/react';
-import { FormProvider, useForm } from 'react-hook-form';
+import { Controller, FormProvider, useForm } from 'react-hook-form';
 import { AutomationConfigFormData, IAutomationConfig } from '../../types';
 import { BasicInformation } from './BasicInformation';
 import { ScheduleConfiguration } from './ScheduleConfiguration';
@@ -21,6 +21,7 @@ import { ContentSettings } from './ContentSettings';
 import { PlatformSelection } from './PlatformSelection';
 import { LibrarySelection } from './LibrarySelection';
 import { CaptionPresetSelection } from './CaptionPresetSelection';
+import { TemplateSelect } from '../templates/TemplateSelect';
 import { CombinedPreview } from './CombinedPreview';
 import { AutomationScriptsPanel } from './AutomationScriptsPanel';
 import { useUploadForm } from '../upload/hooks';
@@ -273,7 +274,8 @@ export const AutomationConfigForm: FC<AutomationConfigFormProps> = ({ existingCo
           hashtags: data.contentSettings.hashtags || '',
           orientation: data.contentSettings.orientation || 'vertical',
           generateThumbnail: data.contentSettings.generateThumbnail || false,
-          sources: data.contentSettings.sources ?? []
+          sources: data.contentSettings.sources ?? [],
+          templateId: data.contentSettings.templateId || ''
         },
         platforms: {
           youtube: {
@@ -405,6 +407,11 @@ export const AutomationConfigForm: FC<AutomationConfigFormProps> = ({ existingCo
                   <LibrarySelection existingConfig={existingConfig} />
 
                   <CaptionPresetSelection />
+
+                  <Controller
+                    name="contentSettings.templateId"
+                    render={({ field }) => <TemplateSelect value={field.value} onChange={field.onChange} />}
+                  />
 
                   {isShowAdvancedSettings && (
                     <>

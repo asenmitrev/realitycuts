@@ -49,6 +49,8 @@ import { AdminChatViewer } from './components/admin/AdminChatViewer.tsx';
 import { AutomationConfigList } from './components/automation/AutomationConfigList.tsx';
 import { NewAutomationConfigPage, EditAutomationConfigPage } from './components/automation/AutomationConfigPage.tsx';
 import { BrandAssetsPage } from './components/branding/BrandAssets';
+import { TemplatesPage } from './components/templates/TemplatesPage';
+import { TemplateEditorPage } from './components/templates/TemplateEditorPage';
 import { YouTubeSettingsPage } from './components/youtube/YouTubeSettings';
 import { UserStatsProvider } from './contexts/userStats';
 
@@ -175,6 +177,30 @@ const router = createBrowserRouter([
         element: (
           <ProtectedRoute>
             <BrandAssetsPage />
+          </ProtectedRoute>
+        )
+      },
+      {
+        path: 'templates',
+        element: (
+          <ProtectedRoute>
+            <TemplatesPage />
+          </ProtectedRoute>
+        )
+      },
+      {
+        path: 'templates/new',
+        element: (
+          <ProtectedRoute>
+            <TemplateEditorPage />
+          </ProtectedRoute>
+        )
+      },
+      {
+        path: 'templates/:id/edit',
+        element: (
+          <ProtectedRoute>
+            <TemplateEditorPage />
           </ProtectedRoute>
         )
       },
